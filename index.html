@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Penalidad por Mora - Blason Estudio Juridico</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F2EE;--surf:#fff;--surf2:#ECEAE5;
+  --brd:rgba(0,0,0,.10);--brdm:rgba(0,0,0,.18);
+  --tx:#1A1A18;--tx2:#5C5856;--tx3:#9C9890;
+  --ac:#7A1E1E;--ac2:#5C1515;--acbg:#F5EAEA;--actx:#5C1515;
+  --red:#8B2020;--redbg:#FBF0F0;--redbr:#E8C0C0;
+  --amb:#7A4A00;--ambbg:#FDF5E6;--ambbr:#F0D090;
+  --grn:#1A5C2A;--grnbg:#EDF7EF;--grnbr:#A8D8B0;
+  --r:8px;--rl:12px;
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6;min-height:100vh}
+header{background:var(--ac);border-bottom:2px solid var(--ac2)}
+.hi{max-width:960px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+.hlogo{height:78px;width:auto;flex-shrink:0;object-fit:contain}
+.hdiv{width:1px;height:62px;background:rgba(255,255,255,.22);flex-shrink:0}
+.htx{flex:1;min-width:0}
+.htitle{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#fff;line-height:1.3}
+.hsub{font-size:11px;color:rgba(255,255,255,.62);margin-top:2px}
+nav{background:var(--ac2)}
+.ni{max-width:960px;margin:0 auto;padding:0 24px;display:flex;overflow-x:auto}
+.ntab{cursor:pointer;padding:10px 16px;font-size:12px;font-weight:500;color:rgba(255,255,255,.55);background:transparent;border:none;border-bottom:2px solid transparent;font-family:'IBM Plex Sans',sans-serif;white-space:nowrap;transition:color .15s}
+.ntab:hover{color:rgba(255,255,255,.85)}
+.ntab.on{color:#fff;border-bottom-color:#fff}
+main{max-width:960px;margin:0 auto;padding:24px 24px 60px}
+.sec{display:none}
+.sec.on{display:block}
+.card{background:var(--surf);border:0.5px solid var(--brd);border-radius:var(--rl);padding:20px 24px;margin-bottom:16px}
+.ct{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ct::before{content:'';width:3px;height:14px;background:var(--ac);border-radius:2px;display:inline-block}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbtn{cursor:pointer;border:0.5px solid var(--brdm);border-radius:var(--r);padding:11px 14px;background:var(--surf);color:var(--tx2);font-family:'IBM Plex Sans',sans-serif;font-size:13px;text-align:left;width:100%;display:flex;align-items:center;gap:10px;transition:all .14s}
+.tbtn:hover{background:var(--surf2)}
+.tbtn.on{border-color:var(--ac);background:var(--acbg);color:var(--actx);font-weight:500}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--brdm);flex-shrink:0}
+.tbtn.on .tdot{background:var(--ac)}
+.tf{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;background:rgba(0,0,0,.05);padding:2px 7px;border-radius:4px;color:var(--tx3)}
+.tbtn.on .tf{background:rgba(122,30,30,.12);color:var(--ac)}
+.fl{font-size:12px;color:var(--tx2);margin-bottom:6px;display:block}
+.fh{font-size:11px;color:var(--tx3);margin-top:4px}
+input,select,textarea{font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--tx);background:var(--surf);border:0.5px solid var(--brdm);border-radius:var(--r);outline:none;width:100%;transition:border-color .14s}
+input[type=number],input[type=text],input[type=email],input[type=tel],select{height:38px;padding:0 10px}
+input[type=date]{height:38px;padding:0 10px;cursor:pointer}
+textarea{padding:8px 10px;resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(122,30,30,.08)}
+input[readonly]{background:var(--surf2);color:var(--tx3);cursor:not-allowed;border-color:var(--brd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mtabs{display:flex;gap:6px;background:var(--surf2);padding:4px;border-radius:var(--r);width:fit-content;margin-bottom:16px}
+.mbtn{cursor:pointer;border:none;border-radius:6px;padding:6px 14px;background:transparent;color:var(--tx2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;transition:all .14s}
+.mbtn.on{background:var(--surf);color:var(--tx);border:0.5px solid var(--brd)}
+.fwrap{background:var(--surf2);border-radius:var(--r);padding:14px 18px;font-family:'IBM Plex Mono',monospace;font-size:13px;border:0.5px solid var(--brd);line-height:2.8}
+.fv{display:inline-block;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:500}
+.fvr{background:var(--acbg);color:var(--actx)}
+.fva{background:var(--ambbg);color:var(--amb);border:0.5px solid var(--ambbr)}
+.mc{background:var(--surf2);border-radius:var(--r);padding:14px 16px}
+.ml{font-size:11px;color:var(--tx3);margin-bottom:5px}
+.mv{font-size:18px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--tx)}
+.mv.blue{color:var(--ac)}.mv.red{color:var(--red)}
+.al{border-radius:var(--r);padding:11px 14px;font-size:13px;line-height:1.55;border:0.5px solid;margin-top:10px}
+.al-d{background:var(--redbg);color:var(--red);border-color:var(--redbr)}
+.al-w{background:var(--ambbg);color:var(--amb);border-color:var(--ambbr)}
+.al-o{background:var(--grnbg);color:var(--grn);border-color:var(--grnbr)}
+.al-i{background:var(--acbg);color:var(--actx);border-color:rgba(122,30,30,.2)}
+.tlbar{display:flex;height:40px;border-radius:var(--r);overflow:hidden;border:0.5px solid var(--brd);margin:12px 0 4px}
+.tlexec{background:var(--grnbg);display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:60px;overflow:hidden;border-right:0.5px solid var(--brd);flex:3}
+.tlmora{display:flex;flex-direction:column;justify-content:center;padding:0 10px;overflow:hidden;flex:1}
+.tlt{font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlb{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.7}
+.tllabels{display:flex;justify-content:space-between;font-size:10px;color:var(--tx3);padding:0 2px}
+.step{border-left:2px solid var(--brdm);padding:6px 14px;margin-bottom:8px;font-size:13px;color:var(--tx2)}
+.step b{color:var(--tx);font-weight:500}
+.btn{cursor:pointer;border:0.5px solid var(--brdm);border-radius:var(--r);padding:10px 18px;background:var(--surf);color:var(--tx);font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:all .14s;text-decoration:none;justify-content:center}
+.btn:hover{background:var(--surf2)}
+.btnp{background:var(--ac);color:#fff;border-color:var(--ac2)}
+.btnp:hover{background:var(--ac2)}
+.btnw{background:#25D366;color:#fff;border-color:#1aab52}
+.btnw:hover{background:#1aab52}
+.bfw{width:100%}
+.sitem{display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--acbg);border-radius:var(--r);border:0.5px solid rgba(122,30,30,.15);margin-bottom:10px}
+.snum{width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stxt b{font-weight:500;font-size:14px;color:var(--tx);display:block;margin-bottom:2px}
+.stxt span{font-size:12px;color:var(--tx2)}
+.ires{background:var(--surf);border:0.5px solid var(--brd);border-radius:var(--r);padding:20px;font-size:13px;line-height:1.9;color:var(--tx);white-space:pre-wrap;max-height:520px;overflow-y:auto}
+.fib2{background:var(--ambbg);border:0.5px solid var(--ambbr);border-radius:var(--r);padding:10px 14px;font-size:12px;color:var(--amb);margin-top:10px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cleg{display:flex;gap:16px;margin-bottom:10px;font-size:12px;color:var(--tx2)}
+.ldot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.div{height:0.5px;background:var(--brd);margin:18px 0}
+footer{background:var(--ac2);color:rgba(255,255,255,.6);padding:28px 24px 16px}
+.fi{max-width:960px;margin:0 auto;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.flogo{height:64px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.82}
+.fib{flex:1;min-width:200px}
+.ftitle{font-family:'Playfair Display',serif;color:#fff;font-size:15px;margin-bottom:7px}
+.fline{font-size:12px;margin-bottom:3px}
+.fbot{max-width:960px;margin:14px auto 0;border-top:0.5px solid rgba(255,255,255,.12);padding-top:12px;font-size:11px;text-align:center}
+@media(max-width:600px){
+  .tgrid,.g2{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .hi{padding:10px 14px;gap:10px}
+  .hlogo{height:56px}
+  main{padding:14px 12px 60px}
+  .card{padding:14px}
+  .fi{flex-direction:column;align-items:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<header><div class="hi"><img class="hlogo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCACxAPADASIAAhEBAxEB/8QAHAABAAMAAwEBAAAAAAAAAAAAAAUGBwECAwQI/8QATBAAAQMDAgQDBAUGCgcJAAAAAQACAwQFEQYhBxIxQRNRYSJxgZEIFDJCoRVygqKxshcjJTM0UqPBwtEWJCY1Q1NjYnWz0tPh4/Dx/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECBAMFBv/EADIRAAICAQIDBAkEAwEAAAAAAAABAhEDEiEEMVETQWGRFCIycYGhscHwBULR4SNS8ZL/2gAMAwEAAhEDEQA/AP1QiIpICIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIs21XxYorNfaiyW60XK7XWBwY+KBmG5IB67k9R0CjWXripfv8Ad9ittigcdpK1/M8fAnP6qrrRoXCzrVKkvFmtosrZoXW9yJdfNf1MOesduhEY+fs/sSbhJZGs8S96iv1Se7qi4cgP4KNT6Dssa5z8k/6NRdLG04c9oPq4Llr2u+y5p9xysgdw94YQHFRcoS7/AKt33/eXUcP+GMp/1a8Rxu7eFeBn95NTLdjj6v8A8/2bGiymDhZbnN59Pavv9MR0MNeJWj5Ls7R/EK2HNn10KwDpHcaYHPx9pNT6Edjjeyn5pr+TVEWSu1HxQsY/lXS9DeIG9ZLfIQ4/AEn9VSWlOLFuvV8p7LW2q52u6TuLWxVEeW5AJxnYjoeoU60Q+FmlqVNeDs0hERWM4REQBERAEREAREQBERAEREAREQBERAEPQoh6IDG+Hg5uO+unnq2MN/WZ/kvi4r8Wbzp3U9ZZLPTUTBA2MmolaZHEuYHbNyAMZ9VJ6IZ4HHzW0R2MlPHIPd/Fn+9ZLx1BHFK9Z7+Cf7Ji4NtR26ns4ccMudKataV9iLu/ELVl2Lvrd+rgx3VkD/Bb8mYVZnlkqHl1RI+Zx6mRxcfxXmdhk9FYBo7URAIs9VggEZ5RsRkfeXHdnqJY8fKl8ivhrR0a0fBdmMady0fJWi16A1Jca6OlZbXwueHHnme0NGGk7kEntjp1K8W6O1Fyj+SKn5s/8yrJOuR2w5MblvJbeJBROdC4Ohc6Nw7sJafwVktGvNU2kt+pX2uDG9GSyeK35PyvA6P1EGuJtFTgAuOC04AGSevkoEbjIXPeJraxZlTqXkz9A8KOK151Dqajsl4p6OQTtkIqYmmNwLWl27ckHOPRfRxBHLx90Q8dXQgfrSf5rMuBgJ4o2bHYTH+yctU1oz6x9ILRsbdzHSukP9qf7lqxycob9T5/jMMMPEtY1S0t/U2AdAiDoi0nghERAEREAREQBERAEREAREQBERAEREAREQGTsBt/0jnk7NudpyPUtx/6ayz6QtOYeJdTIRtPSwyD4At/wrV+KQ/JPEHQuoPsxiqdQTP7BsnT9rlTfpP24sutjuQHsywyUzj6tcHD8HH5LPkWzPa4SX+XHLrGvL/hitNCJp2MccMO7j5NG5PyBXpcS2qc2rMbQZPZeMdHN2/d5fxXDHNhpJHFzQ+U+G3J+6MF3+EfNKVzZWSwczSXjnZuPtN3/EZHyXCz2Gu8t3BWBsnEi2AMaMR1B6f9B6pYjYAByN226BX/AIDt5+JttA6eDUH+ycP71RJMCR48nEfionukX4eSWaS8F9ZH0W8tpS+r8NhLPYaMdS7r+rzfMLyqIhDO5jTlg3afNp3B+WF3q3CNsUHMMxjmfv8AfdufkMD4I8iWjY8EF0R8N2/3TktP7R8lzNi52aF9HynM3EmnkA2gpZpD6ZAb/iWltabh9JFzhu222rf0Lh/8irH0YreX3S+XIj2Y4Y6Zp9XOLj+DW/NWzhKPytrvXWod3RyVYooX+bWdfwDFrxL1UfO/qE7z5JdIpef/AE1dERaTwAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiICkcZrK+9cPrkynBNVSgVkGOodHvt+jzKq8SQ3W3BKlvdOOeeCOOuOBuCByyj4Zd8lsD2h7S1wBaRgg9wst4cRMsd91LoOvbzUrXOrKFr+klNLs5o9xP7Vzkt/ebuHyNQtc4O/hyf2Mb4fcRZNK0xoq200d1oOYua2RobJET15XEHIJ3wVYNScY46ugkgsWnKO3zPGPrMoZI9nq0BoGfU59yzzWVhm0xqa4WicHFPIRG4/fjO7HfEY+OVCrNqktj3fRsORrLXM0TgBvxQt+f+TP+4VQKkYqpgO0jh+sVqnCy46G0jWsutyvNVVXZrXNYIaSVsUQcMHqMuOO5wPTuqzrej0hJUy1ukrtOWOPMaKpppAQSd+SQjGPR3zRqojFJy4hrS6aSun3X/JbdNcZ5qGgjpr3Y6W5SRt5RUsLY3v9XAtIJ9RhV7iBxGq9WwCjhoKa224ODzFEA58hHTmfgbDyA+aopCmdG2GXU2pqC0wg4qJAJHD7kY3e74DPxwueuUvVNnofD4ZPNpqt/wARufD7GiOB9XephyVFRHJWNyMHmd7EQ/Bp+KtnBmyusfD22RzNIqalpq5s9eaTcZ9eXlCr/EeJl+1HprQdA3lpA5tZXNZ0jp49mt+OD+qtWa0NaGtADQMADstsI1t0Pl+KyuULfObv4d33OURF0MAREQBERAEREAREQBERAEREAREQBERAEREAWecWbXVU7Lfq6yxl90sbjI9jes9Mf5xh+GT81oa4cA5pDgCDsQVDVqjpiyPHNSRinGWwU+tNHUOr9PjxpYIOdwaMukpzuR+cw5OPzl+d1+nqF/8ABnq11tqfZ0heZi6kkd9miqD1jJ7Md2/9is041cOn6ar33e0RE2SoflzGj+ivP3fzCeh7dPJZskb3Pd4POoNYm9n7L+3vX53GWL2aMNAXmwZd7l6rPJnvcPH9wX6C4Q2Om0To2u1fqAeDNPBzsDhhzIOrQP8AtPONvzVTuDHDx2o65l3u8RFlp35a1w/pTx2/MB6nv081oVW/+E/V7aGn9rR1lmDqiQfZragdGDzaP/vULthhXrP4Hl/qfFRm3gi9lvJ/b3v87yW4R2mrliuGrb2zlu18eJQw/wDBpx/NsHwwfdhaIuGgNaA0AAbABcrWlSo+Yy5Hlm5MIiKTmEREAREQBERAEREAREQBERAEREAREQBERAEREBG6hstDqCz1NsukImpZ28rh3B7EHsQdwVnVjus+lqwaL14W1VtqGmK3XKYZjqI+nhS52DgNt/8AIrV1F6ksVu1HaJrbd6ds9LKOh2LT2c09iPNVkr3R3xZVFaJ+z9PFfm5+euKHCep06+a5afZJVWckufEMukph693M9eo7+a54W8KarUD4rnf2SUtn2cyI5bJUj07tZ69T281fYLvfOGEsdFqTx7vpPIZT3NjeaWlHZso7gefy/qjpUXW+8UpX0envHs+kgSyouTxyzVY7tjHYH/8Af6q4dnHVfyPZXH8QsOhNV/t4fz8/qet8us+rq12jNCObS2mnaIrlcoRiOGPp4UWNiSNtv2ZK0jT1lodP2imtlrhENLA3la3ufMk9yTuSuunLFb9OWmG22inbBSxDYDcuPdzj3J81JrvGNbs8bNlUloh7P18WERFY4BERAEREAREQBERAEREAREQBERAEREAT5rg7g5WLaBsVuuvEHXFJcYXVFPSVIbBG+Z/LGHOfkAB23QfJVbo0YMEckZzk60q+V99dUbUiyHT89Vp/jTNpq2VVTNZJqXx3000rpRTHlz7JcSQM47/eHou3GWljfrLQoPO0VdZ4E4Y8tEjA+PY4O/U/MqNe1ndcEnljj1bSVp14N8vga4i4AAGAMAdAFyrmA6TSxwQySzPbHFG0ue9xwGgDJJPkuzXBzQ5pBBGQR3VH4tT1VTY4NPWsj8o3yU0rMnAbGBzSuPpyjH6S6cGNQPvejIYKskXC2uNFUNd9rLfsk/o4+IKrq3o0+jPsO2vv5eHXztF5mijnifFPGySJ4LXMeAQ4HqCD1C6wthgYyCBscbGNDWxsAAaB0AA6BVDjDdrhZeH9yrLQ58dSORnis+1E1zgC4eRwevbKjrJobRl903S1NDTiUzRAivjmd9Y58buL855geoPfsje9ImGCPZLLkbSbrZX57o0VFEaWoau06epKK51jqyop2uY6pkdkyNDjyuJPflxlUKxVNRxPu1wqZ6iog0lRTGngpoJDGa143LpHDB5cEeyD3HqjZWGDU5O/Vj3/AEr3motljc8ta9pcOoBBIXdUut4ZaUqIC2C1sopgPYqKN7opWHzDgdz78qC0LqK62fWdTonU1S6tlazxaCuePbmjxnld5nAO/m0jfZNVcy64eGSDlilbW7TVbdVuzUUWV8XL9e7DqbT1Rp5j55BBUyT0oyWzRM5C7I9BkgjcfMK5aI1dbNYWltZbJMSNwJ6d5HPC7yPmPIjYopJuis+FnHFHNzT+W9bliRZ/xSpYprno0yNJL7zHC7DiOZha4lpx1GWjYrQB0Up7nOeNRhGV87CIik5BERAEREAREQBERAEREAPRYloizi8cSeIDDcLlRCOrH9CqDCXZc/7WBvjG3vK209Flel7BqzT+sNR3dlttlTT3ebxREa8sfGA5xbv4ZB2duqTW6NnC5NEMiTptKvNEXVvn4U6wtzGOZcLNfJuSWeoYDVsfzNBLpRu8DmB37Z96kuMJ/wBtOHX/AHkf3olI1+kLvqzVFrueqjRUlutj/Ep6CkkdM6R+QcySFrRjLW7AdvVdOKOmtQX6+6crbDFQkWmY1OaqYtD38zSG4AO3s9fVVadM0wzQeWEpNaqdv4NI0hFS6uv14adwpbHYWT42c+5SPaPh4Yz8171MOq2aDbTwOpJtTTRFskz5eSKJ7s5c3A35c4Ax2CvqMHYtVbXmVWg1ZZqniNd7rcqwsgtzPybQAQySAnOZpAWtI3cA33NUHZdQW6ycaZZLZUF9n1C0B+Y3xiOozt9oD73/AIi1TQlhGmdJW21cwdLBEPFe0/bkPtPOe/tEqF4u6PqNX6dhitr447pSTtmp5JHFoHZwzg42397QqOLqzbDPi7Rw/a1p57V3Oq67l0qYIqqnkgqYmSwyNLHxvblrgeoI7hZDe9D3vQ9XNe+HVTIaXPiVFolJe1wHXlH3tu32h2J6K43Oi1VctFQxxyUdDqWB8UgkbIXwvcxwJ3xnDhkEEd8eq82XnW76TwTpWjiri3l+sOuTTTh39bAHPj0x8VaVM44JTxXpaa702qf54HtpzUTNcaCnrrfG6GomhlgdETnw5eUjGe43BB8iFVvo21MbtD1NHnFRTVjxKw9RzNaRn5EfBXPh3pZukdMxW4zfWKhz3T1EoGA+R3XA7AYAHuVfuuiLladTT6i0LVU1PU1W9Zb6oH6vUb5yCN2uzv7yemTmKezZZZMTWTDF0m7XwNGWPaujNd9ILS8dHvLS0vi1BH3WjxDv8CPmFbW3fW88Xgs0vbqWoIx4810D4mnz5Ws5iPTZfTozSLbFU1tzuNUbjfrgeaqrHN5RjsxjfusG23oPRS/W2RTC/R9Um92mlW/Mj9Rb8WtHDypK4/qsVd13oe4WO7O1boDMNczLqqhYPZnb1cWt757t79Rg9bZerRdaniLYbvTQU7rdQwTQyl03LITLjdrcduUd98lXFNN3ZK4mWHQ477U13Pd7MxWbXdBrT/Qt8OKe4w3yH6zSOPtM9h45m+bc9+3Q7rah0Wcak4a01Rre0amswjp6mGsjmrIejZmg7vHk/wA/P39dHSKe9leKniko9ly6dNwiIrmQIiIAiIgCIiAIiIAiIgB6KDs1xnq7tcIJpGcsMr2MYOUHlHLvjPN369FOJjfPdQ0WUkk1RCWi4zz3i4UtQ9rvCJMZjALOXmIAz1Dh0LT7wcdFpmrpLrXQVFWySOlcxuBCG83NGHZ67bkqbwijSWc1vSICmuk7619M97PHbXui8Plw7weTmBx5dPaXz3q81VHcK+OCWJzqeCGSGmLMunc9zwWjfOTygDHTO6s6YGc900vqSskU70kfUVUjL5RUrXN8KWCaRwxuS0xgb/pFRL71VmseGmIOZXNpfqZb/GOjLgPEBz5Hn6Y5RjrurMuOUc3Ngc2MZxvhGn1IjOK5o5UfNVStv1NStI8GSmlldtvzNfGBv+mfwUgvBlLAyqkqWRME8gAdJjcgds/L5KWVi0uZEU10nfWPpnvZ47a90Xh8uHeDycwOPLp7S8a28VVNqmKkJY2gIi55HM2aXiTA5s7ElrcZGOozkhWTG+UUaX1L9pG/ZIysnkF+t1OHkRPimlc0HHM5vIBn09t23u8lF/lmqF1mhZJFKW3BtKKYM9vwyxpL8g52yTk7YGOqs6YGc43RpkRmlzRHwVUj77V0rnN8KKnhkaMbgudIDv8AohfHYK+atET6qqY2pexzpKLkAdCQ4DGeu3Q569QpxEpkalVUVn8s1ZrAGmEu+vGkdR8p8QR82PEznPT2+mOXbrurMuOUc3Ngc2MZ74XKlJoTkpclQREUlAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA//9k=" alt="Blason Estudio Juridico"><div class="hdiv"></div>
+<div class="htx">
+  <div class="htitle">Calculadora de Penalidad por Mora</div>
+  <div class="hsub">Contratacion Publica del Peru &mdash; Ley 32069 &middot; DS 009-2025-EF</div>
+</div>
+</div></header>
+
+<nav><div class="ni">
+  <button class="ntab on" id="tab0" onclick="goTab(0)">Calculadora</button>
+  <button class="ntab" id="tab1" onclick="goTab(1)">Informe tecnico IA</button>
+  <button class="ntab" id="tab2" onclick="goTab(2)">Asesoria legal</button>
+  <button class="ntab" id="tab3" onclick="goTab(3)">Registrar consulta</button>
+</div></nav>
+
+<main>
+<div class="sec on" id="sec0">
+  <div class="card">
+    <div class="ct">Tipo de prestacion</div>
+    <div class="tgrid">
+      <button class="tbtn on" onclick="pickTipo('bienes',this)"><span class="tdot"></span>Bienes<span class="tf">F = 0.40</span></button>
+      <button class="tbtn" onclick="pickTipo('servicios',this)"><span class="tdot"></span>Servicios en general<span class="tf">F = 0.40</span></button>
+      <button class="tbtn" onclick="pickTipo('consultorias',this)"><span class="tdot"></span>Consultoria en general<span class="tf">F = 0.40</span></button>
+      <button class="tbtn" onclick="pickTipo('obras',this)"><span class="tdot"></span>Obras<span class="tf" id="tfo">F = segun plazo</span></button>
+      <button class="tbtn" onclick="pickTipo('cobras',this)"><span class="tdot"></span>Consultoria de obras<span class="tf" id="tfc">F = segun plazo</span></button>
+    </div>
+    <div class="fib2" id="fbox" style="display:none"></div>
+  </div>
+  <div class="card">
+    <div class="ct">Datos del contrato</div>
+    <div class="g2">
+      <div>
+        <label class="fl">Monto del contrato vigente (S/)</label>
+        <input type="number" id="monto" value="500000" min="1" step="1000" oninput="calc()">
+        <div class="fh">Incluye modificaciones contractuales vigentes</div>
+      </div>
+      <div>
+        <label class="fl">Plazo de ejecucion vigente (dias calendario)</label>
+        <input type="number" id="plazo" value="120" min="1" step="1" oninput="onPlazoChg()">
+        <div class="fh">Incluye ampliaciones de plazo aprobadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Calculo de dias de mora</div>
+    <div class="mtabs">
+      <button class="mbtn on" id="mb0" onclick="pickModo(0)">Por fechas</button>
+      <button class="mbtn" id="mb1" onclick="pickModo(1)">Ingreso manual</button>
+    </div>
+    <div id="mfecha">
+      <div class="g3" style="margin-bottom:14px">
+        <div>
+          <label class="fl">Fecha de inicio del plazo</label>
+          <input type="date" id="fi" oninput="calcF()">
+          <div class="fh">Segun contrato o acta de inicio</div>
+        </div>
+        <div>
+          <label class="fl">Fecha limite de ejecucion</label>
+          <input type="date" id="fl" readonly>
+          <div class="fh">Calculada automaticamente</div>
+        </div>
+        <div>
+          <label class="fl">Fecha de entrega / ejecucion real</label>
+          <input type="date" id="fe" oninput="calcF()">
+          <div class="fh">Fecha efectiva de cumplimiento</div>
+        </div>
+      </div>
+      <div id="tlwrap" style="display:none">
+        <div class="tlbar">
+          <div class="tlexec" id="tlexec">
+            <span class="tlt" style="color:var(--grn)" id="tlex">Plazo de ejecucion</span>
+            <span class="tlb" style="color:var(--grn)" id="tlexd">-- dias</span>
+          </div>
+          <div class="tlmora" id="tlmora" style="background:var(--redbg)">
+            <span class="tlt" id="tlm" style="color:var(--red)">Mora</span>
+            <span class="tlb" id="tlmd" style="color:var(--red)">-- dias</span>
+          </div>
+        </div>
+        <div class="tllabels">
+          <span id="tl0">Inicio</span><span id="tl1">Fecha limite</span><span id="tl2">Entrega real</span>
+        </div>
+      </div>
+      <div id="fresult" style="margin-top:12px"></div>
+    </div>
+    <div id="mmanual" style="display:none">
+      <label class="fl">Dias de mora</label>
+      <input type="number" id="dm" value="15" min="0" step="1" oninput="calc()" style="max-width:200px">
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Formula &mdash; Art. 120 DS 009-2025-EF</div>
+    <div class="fwrap">Penalidad diaria = (0.10 x <span class="fv fvr" id="fvm">S/ 500,000</span>) &divide; (<span class="fv fva" id="fvf">F = 0.40</span> x <span class="fv fvr" id="fvp">120 dias</span>)</div>
+  </div>
+  <div class="card">
+    <div class="ct">Resultado</div>
+    <div class="g4" style="margin-bottom:14px">
+      <div class="mc"><div class="ml">Penalidad diaria</div><div class="mv blue" id="rd">S/ 0.00</div></div>
+      <div class="mc"><div class="ml">Dias de mora</div><div class="mv" id="rm">0</div></div>
+      <div class="mc"><div class="ml">Penalidad acumulada</div><div class="mv red" id="ra">S/ 0.00</div></div>
+      <div class="mc"><div class="ml">Tope maximo (10%)</div><div class="mv" id="rt">S/ 0.00</div></div>
+    </div>
+    <div id="abox"></div>
+  </div>
+  <div class="card">
+    <div class="ct">Proyeccion de penalidad acumulada</div>
+    <div class="cleg">
+      <span><span class="ldot" style="background:#8B2020"></span>Penalidad acumulada</span>
+      <span><span class="ldot" style="background:#9C9890"></span>Tope maximo (10%)</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px"><canvas id="ch"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">Desglose paso a paso</div>
+    <div id="desg"></div>
+    <div class="div"></div>
+    <p style="font-size:12px;color:var(--tx3)">Base legal: Ley 32069 Art. 161 &mdash; DS 009-2025-EF Art. 120. Solo fines informativos.</p>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btnp" onclick="goTab(1)">Generar informe tecnico IA</button>
+      <button class="btn" onclick="goTab(3)">Registrar consulta</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sec1">
+  <div class="card">
+    <div class="ct">Informe tecnico de penalidad por mora</div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:14px">Complete los datos y presione el boton para que la IA redacte el informe tecnico-legal automaticamente.</p>
+    <div class="al al-i" style="margin-bottom:16px">Complete primero la calculadora para que los datos se incluyan en el informe.</div>
+    <div class="g2" style="margin-bottom:12px">
+      <div><label class="fl">Nombre del contratista</label><input type="text" id="ic" placeholder="Razon social o nombre"></div>
+      <div><label class="fl">Entidad contratante</label><input type="text" id="ie" placeholder="Nombre de la entidad publica"></div>
+      <div><label class="fl">Numero de contrato</label><input type="text" id="in" placeholder="Contrato N. 001-2025"></div>
+      <div><label class="fl">Objeto del contrato</label><input type="text" id="io" placeholder="Descripcion breve"></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <label class="fl">Descripcion del caso / contexto (opcional)</label>
+      <textarea id="ict" placeholder="Describa las circunstancias del retraso, causas justificadas, etc..." style="min-height:100px"></textarea>
+    </div>
+    <div style="margin-bottom:16px">
+      <label class="fl">Adjuntar documento del caso (PDF o TXT, opcional)</label>
+      <div style="border:0.5px solid var(--brdm);border-radius:var(--r);overflow:hidden">
+        <div style="padding:10px 14px;background:var(--surf2);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <label for="iarch" style="cursor:pointer;background:var(--ac);color:#fff;border-radius:var(--r);padding:7px 14px;font-size:12px;font-weight:500">Seleccionar archivo</label>
+          <span style="font-size:12px;color:var(--tx3)" id="archnm">Ningun archivo seleccionado</span>
+        </div>
+        <input type="file" id="iarch" accept=".pdf,.txt" style="display:none" onchange="onArch(this)">
+        <div id="archprev" style="display:none;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:11px;font-weight:500;color:var(--tx2)">Contenido extraido</span>
+            <span style="font-size:11px;color:var(--tx3)" id="archpags"></span>
+          </div>
+          <div id="archtxt" style="background:var(--surf2);border-radius:var(--r);padding:10px;font-size:11px;font-family:monospace;color:var(--tx2);max-height:120px;overflow-y:auto;white-space:pre-wrap"></div>
+        </div>
+      </div>
+      <div class="fh">La IA analizara el contenido del documento. Max 10MB.</div>
+    </div>
+    <button class="btn btnp bfw" id="bgen" onclick="genInf()">Generar informe tecnico con IA</button>
+  </div>
+  <div class="card" id="cinf" style="display:none">
+    <div class="ct">Informe generado</div>
+    <div class="ires" id="itxt"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btnp" onclick="dlPDF()">Descargar PDF</button>
+      <button class="btn" onclick="document.getElementById('cinf').style.display='none'">Nuevo informe</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sec2">
+  <div class="card">
+    <div class="ct">Servicios de asesoria legal</div>
+    <div style="background:var(--acbg);border-left:3px solid var(--ac);padding:14px 18px;margin-bottom:18px;border-radius:0 var(--r) var(--r) 0">
+      <p style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ac);font-weight:600;margin-bottom:6px">Su contrato, su derecho. Cada sol cuenta.</p>
+      <p style="font-size:13px;color:var(--actx);line-height:1.6">No permita que una penalidad injusta afecte su empresa. En Blason defendemos sus derechos ante Entidades contratantes y el OECE.</p>
+    </div>
+    <div class="sitem">
+      <div class="snum">1</div>
+      <div class="stxt"><b>Solicitud de ampliacion de plazo</b><span>Asesoria en elaboracion, sustentacion y tramite de solicitudes de ampliacion de plazo contractual, identificacion de causales y presentacion ante la Entidad contratante.</span></div>
+    </div>
+    <div class="sitem">
+      <div class="snum">2</div>
+      <div class="stxt"><b>Pedido de no aplicacion de penalidad</b><span>Recursos y escritos para cuestionar penalidades injustas o mal calculadas ante las Entidades contratantes, el OECE y el Tribunal de Contrataciones del Estado.</span></div>
+    </div>
+    <div class="sitem">
+      <div class="snum">3</div>
+      <div class="stxt"><b>Consultoria en contratacion publica</b><span>Asesoria integral en todas las etapas del proceso, desde elaboracion de propuestas hasta liquidacion de contratos de obra.</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Contactenos</div>
+    <div class="g2">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surf2);border-radius:var(--r)">
+          <span>&#128241;</span>
+          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:2px">Telefono / WhatsApp</div><div style="font-size:14px;font-weight:500">978 616 040</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surf2);border-radius:var(--r)">
+          <span>&#128231;</span>
+          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:2px">Correo electronico</div><div style="font-size:14px;font-weight:500"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e7d71706d6b726a7f6d5e7c727f6d7170727b797f72307d7173">[email&#160;protected]</a></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="https://wa.me/51978616040?text=Hola%2C%20me%20comunico%20desde%20la%20Calculadora%20de%20Penalidades%20del%20Estudio%20Juridico%20Blason.%20Necesito%20asesoria%20sobre%3A%0A%0A1%EF%B8%8F%E2%83%A3%20Tipo%20de%20problema%20(penalidad%2C%20ampliacion%20de%20plazo%2C%20resolucion%20de%20contrato%2C%20otro)%0A2%EF%B8%8F%E2%83%A3%20Tipo%20de%20contrato%20(bienes%2C%20servicios%2C%20consultoria%2C%20obras)%0A3%EF%B8%8F%E2%83%A3%20Monto%20del%20contrato%0A4%EF%B8%8F%E2%83%A3%20Etapa%20actual%20del%20caso%0A%0AQuedo%20en%20espera.%20Gracias." target="_blank" class="btn btnw bfw" style="padding:14px">Iniciar consulta por WhatsApp</a>
+        <p style="font-size:11px;color:var(--tx3);text-align:center">Se abrira un mensaje guiado para orientar su consulta</p>
+        <a href="/cdn-cgi/l/email-protection#96f5f9f8e5e3fae2f7e5d6f4faf7e5f9f8faf3f1f7fab8f5f9fb" class="btn bfw" style="padding:14px">Enviar correo electronico</a>
+        <button class="btn bfw" onclick="goTab(3)" style="padding:14px">Registrar consulta detallada</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;padding:28px">
+    <img src="data:image/jpeg;base64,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" alt="Blason" style="height:80px;width:auto;object-fit:contain;margin:0 auto 14px;display:block">
+    <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ac);margin-bottom:6px">Blason Estudio Juridico</div>
+    <div style="font-size:13px;color:var(--tx2)">Especialistas en Contratacion Publica &mdash; Cusco, Peru</div>
+  </div>
+</div>
+
+<div class="sec" id="sec3">
+  <div class="card">
+    <div class="ct">Registro de consulta o problema legal</div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:16px;line-height:1.7">Complete el formulario. Un especialista de Blason revisara su consulta y se pondra en contacto a la brevedad.</p>
+    <div class="g2" style="margin-bottom:12px">
+      <div><label class="fl">Nombre completo *</label><input type="text" id="cn" placeholder="Su nombre completo"></div>
+      <div><label class="fl">Empresa / Razon social</label><input type="text" id="cem" placeholder="Nombre de su empresa"></div>
+      <div><label class="fl">Correo electronico *</label><input type="email" id="ce" placeholder="su@correo.com"></div>
+      <div><label class="fl">Telefono / WhatsApp *</label><input type="tel" id="ct" placeholder="Ej: 978616040"></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <label class="fl">Tipo de consulta *</label>
+      <select id="ctp">
+        <option value="">-- Seleccione --</option>
+        <option>Calculo de penalidad por mora</option>
+        <option>Solicitud de ampliacion de plazo</option>
+        <option>Impugnacion / No aplicacion de penalidad</option>
+        <option>Resolucion de contrato</option>
+        <option>Consultoria general en contratacion publica</option>
+        <option>Otro</option>
+      </select>
+    </div>
+    <div style="margin-bottom:12px">
+      <label class="fl">Descripcion del caso *</label>
+      <textarea id="cd" placeholder="Describa su caso en detalle..." style="min-height:130px"></textarea>
+    </div>
+    <div style="margin-bottom:16px">
+      <label class="fl">Adjuntar archivos del caso (opcional)</label>
+      <div style="border:0.5px solid var(--brdm);border-radius:var(--r);overflow:hidden">
+        <div style="padding:10px 14px;background:var(--surf2);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <label for="carch" style="cursor:pointer;background:var(--ac);color:#fff;border-radius:var(--r);padding:7px 14px;font-size:12px;font-weight:500">Seleccionar archivo</label>
+          <span style="font-size:12px;color:var(--tx3)" id="carchnm">Ningun archivo seleccionado</span>
+        </div>
+        <input type="file" id="carch" accept=".pdf,.doc,.docx,.jpg,.png" style="display:none" onchange="document.getElementById('carchnm').textContent=this.files[0]?this.files[0].name:' Ningun archivo'">
+      </div>
+      <div class="fh">PDF, Word o imagenes. Adjunte documentos relevantes del caso.</div>
+    </div>
+    <div id="fmsg" style="display:none;margin-bottom:12px"></div>
+    <button class="btn btnp bfw" id="benv" onclick="enviar()" style="padding:12px">Enviar consulta al estudio</button>
+    <p style="font-size:11px;color:var(--tx3);text-align:center;margin-top:10px">Sus datos son confidenciales y usados unicamente para responder su consulta.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+<div class="fi">
+  <img class="flogo" src="data:image/jpeg;base64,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" alt="Blason">
+  <div class="fib">
+    <div class="ftitle">Blason Estudio Juridico</div>
+    <div class="fline">&#128241; 978 616 040 &nbsp;|&nbsp; WhatsApp disponible</div>
+    <div class="fline">&#128231; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5a393534292f362e3b291a38363b293534363f3d3b3674393537">[email&#160;protected]</a></div>
+    <div class="fline">&#128205; Cusco, Peru</div>
+  </div>
+  <div style="max-width:260px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.8">
+    <em style="color:rgba(255,255,255,.8);font-style:normal;font-family:'Playfair Display',serif;font-size:13px">"Su contrato, su derecho. Cada sol cuenta."</em><br>
+    Expertos en penalidades, ampliaciones de plazo y recursos ante Entidades contratantes y el OECE.
+  </div>
+</div>
+<div class="fbot">Calculadora de Penalidad por Mora &mdash; Ley 32069 &middot; DS 009-2025-EF &middot; Solo fines informativos &middot; &copy; 2025 Blason Estudio Juridico</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var _tipo = 'bienes';
+var _modo = 0;
+var _dm = 0;
+var _pdfTxt = '';
+var _lastInf = '';
+var _uc = null;
+var _chart = null;
+var GKEY = 'AIzaSyCl3UjOFtoM0AqILegyavxhRqHQ3SlomfQ';
+
+function goTab(n) {
+  var i;
+  for (i = 0; i < 4; i++) {
+    var s = document.getElementById('sec' + i);
+    var t = document.getElementById('tab' + i);
+    if (s) { s.style.display = 'none'; s.className = 'sec'; }
+    if (t) { t.className = 'ntab'; }
+  }
+  var sec = document.getElementById('sec' + n);
+  var tab = document.getElementById('tab' + n);
+  if (sec) { sec.style.display = 'block'; sec.className = 'sec on'; }
+  if (tab) { tab.className = 'ntab on'; }
+  window.scrollTo(0, 0);
+}
+
+function pickTipo(t, btn) {
+  var btns = document.querySelectorAll('.tbtn');
+  for (var i = 0; i < btns.length; i++) { btns[i].className = 'tbtn'; }
+  btn.className = 'tbtn on';
+  _tipo = t;
+  updF();
+  calc();
+}
+
+function pickModo(n) {
+  _modo = n;
+  document.getElementById('mfecha').style.display = n === 0 ? 'block' : 'none';
+  document.getElementById('mmanual').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('mb0').className = n === 0 ? 'mbtn on' : 'mbtn';
+  document.getElementById('mb1').className = n === 1 ? 'mbtn on' : 'mbtn';
+  calc();
+}
+
+function getF(t, p) {
+  if (t === 'bienes' || t === 'servicios' || t === 'consultorias') return 0.40;
+  if (t === 'obras') {
+    if (p <= 60) return 0.40;
+    if (p <= 120) return 0.25;
+    return 0.15;
+  }
+  if (t === 'cobras') return p <= 60 ? 0.40 : 0.25;
+  return 0.40;
+}
+
+function getFLbl(t, p) {
+  if (t === 'bienes' || t === 'servicios' || t === 'consultorias') return 'F = 0.40';
+  if (t === 'obras') {
+    if (p <= 60) return 'F = 0.40 (plazo menor o igual a 60 dias)';
+    if (p <= 120) return 'F = 0.25 (plazo 61-120 dias)';
+    return 'F = 0.15 (plazo mayor a 120 dias)';
+  }
+  if (t === 'cobras') return p <= 60 ? 'F = 0.40 (plazo menor o igual a 60 dias)' : 'F = 0.25 (plazo mayor a 60 dias)';
+  return 'F = 0.40';
+}
+
+function updF() {
+  var p = parseInt(document.getElementById('plazo').value) || 120;
+  var fo = document.getElementById('tfo');
+  var fc = document.getElementById('tfc');
+  var box = document.getElementById('fbox');
+  if (fo) fo.textContent = 'F = ' + getF('obras', p).toFixed(2);
+  if (fc) fc.textContent = 'F = ' + getF('cobras', p).toFixed(2);
+  if (_tipo === 'obras') {
+    box.style.display = 'block';
+    box.innerHTML = 'Factor F para Obras segun plazo: menor o igual a 60 dias = 0.40 | 61-120 dias = 0.25 | mayor a 120 dias = 0.15. Plazo actual: <b>' + p + ' dias &rarr; ' + getFLbl('obras', p) + '</b>';
+  } else if (_tipo === 'cobras') {
+    box.style.display = 'block';
+    box.innerHTML = 'Factor F para Consultoria de Obras: menor o igual a 60 dias = 0.40 | mayor a 60 dias = 0.25. Plazo actual: <b>' + p + ' dias &rarr; ' + getFLbl('cobras', p) + '</b>';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function fS(n) {
+  return 'S/ ' + Number(n).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fD(d) {
+  if (!d) return '---';
+  return d.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function parseDt(s) {
+  if (!s) return null;
+  var p = s.split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+
+function toInp(d) {
+  var m = String(d.getMonth() + 1).padStart(2, '0');
+  var dd = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + dd;
+}
+
+function onPlazoChg() { updF(); calcF(); }
+
+function calcF() {
+  var is = document.getElementById('fi').value;
+  var es = document.getElementById('fe').value;
+  var p = Math.max(1, parseInt(document.getElementById('plazo').value) || 1);
+  if (!is) {
+    document.getElementById('fl').value = '';
+    document.getElementById('tlwrap').style.display = 'none';
+    document.getElementById('fresult').innerHTML = '';
+    _dm = 0; calc(); return;
+  }
+  var ini = parseDt(is);
+  var lim = new Date(ini.getTime());
+  lim.setDate(lim.getDate() + p - 1);
+  document.getElementById('fl').value = toInp(lim);
+  if (!es) {
+    document.getElementById('tlwrap').style.display = 'none';
+    document.getElementById('fresult').innerHTML = '';
+    _dm = 0; calc(); return;
+  }
+  var ent = parseDt(es);
+  var diff = Math.round((ent.getTime() - lim.getTime()) / 86400000);
+  _dm = diff > 0 ? diff : 0;
+  document.getElementById('tlwrap').style.display = 'block';
+  var tot = p + _dm;
+  document.getElementById('tlexec').style.flex = String(Math.max(2, Math.round(p / tot * 10)));
+  document.getElementById('tlmora').style.flex = String(_dm > 0 ? Math.max(1, Math.round(_dm / tot * 10)) : 0.3);
+  document.getElementById('tlex').textContent = 'Plazo de ejecucion';
+  document.getElementById('tlexd').textContent = p + ' dias';
+  document.getElementById('tlm').textContent = _dm > 0 ? 'Mora' : 'Sin mora';
+  document.getElementById('tlmd').textContent = _dm + ' dias';
+  document.getElementById('tlmora').style.background = _dm > 0 ? 'var(--redbg)' : 'var(--grnbg)';
+  document.getElementById('tlm').style.color = _dm > 0 ? 'var(--red)' : 'var(--grn)';
+  document.getElementById('tlmd').style.color = _dm > 0 ? 'var(--red)' : 'var(--grn)';
+  document.getElementById('tl0').textContent = fD(ini);
+  document.getElementById('tl1').textContent = fD(lim);
+  document.getElementById('tl2').textContent = fD(ent);
+  if (_dm === 0) {
+    document.getElementById('fresult').innerHTML = '<div class="al al-o">La prestacion se ejecuto dentro del plazo. No existen dias de mora.</div>';
+  } else {
+    document.getElementById('fresult').innerHTML = '<div class="al al-d">La entrega se realizo <b>' + _dm + ' dia' + (_dm > 1 ? 's' : '') + ' despues</b> de la fecha limite (' + fD(lim) + '). Se aplicara penalidad por mora.</div>';
+  }
+  calc();
+}
+
+function calc() {
+  var M = Math.max(0, parseFloat(document.getElementById('monto').value) || 0);
+  var P = Math.max(1, parseInt(document.getElementById('plazo').value) || 1);
+  var F = getF(_tipo, P);
+  var D = _modo === 0 ? _dm : Math.max(0, parseInt(document.getElementById('dm').value) || 0);
+  var tope = M * 0.10;
+  var dia = M > 0 ? (0.10 * M) / (F * P) : 0;
+  var raw = dia * D;
+  var acum = raw > tope ? tope : raw;
+  var topR = raw > 0 && raw >= tope;
+  var pct = tope > 0 ? (raw / tope * 100) : 0;
+  if (pct > 100) pct = 100;
+
+  document.getElementById('fvm').textContent = fS(M);
+  document.getElementById('fvf').textContent = 'F = ' + F.toFixed(2);
+  document.getElementById('fvp').textContent = P + ' dias';
+  document.getElementById('rd').textContent = fS(dia);
+  document.getElementById('rm').textContent = D;
+  document.getElementById('ra').textContent = fS(acum);
+  document.getElementById('rt').textContent = fS(tope);
+
+  var ab = document.getElementById('abox');
+  if (D === 0) {
+    ab.innerHTML = '';
+  } else if (topR) {
+    ab.innerHTML = '<div class="al al-d">Tope maximo alcanzado. Penalidad limitada al 10%: <b>' + fS(tope) + '</b>. La entidad puede resolver el contrato (Art. 172, Ley 32069).</div>';
+  } else if (pct >= 60) {
+    ab.innerHTML = '<div class="al al-w">La penalidad representa el <b>' + pct.toFixed(1) + '%</b> del tope. El contrato podria resolverse al alcanzar el 10%.</div>';
+  } else {
+    ab.innerHTML = '<div class="al al-o">Penalidad dentro del limite legal: <b>' + pct.toFixed(1) + '%</b> del tope maximo.</div>';
+  }
+
+  var tlab = { bienes: 'Bienes', servicios: 'Servicios en general', consultorias: 'Consultoria en general', obras: 'Obras', cobras: 'Consultoria de obras' };
+  var is = document.getElementById('fi').value;
+  var ls = document.getElementById('fl').value;
+  var es = document.getElementById('fe').value;
+  var fp = '';
+  if (_modo === 0 && is) {
+    fp = '<div class="step"><b>Fechas:</b> Inicio: ' + fD(parseDt(is)) + ' &mdash; Limite: ' + (ls ? fD(parseDt(ls)) : '---') + ' &mdash; Entrega: ' + (es ? fD(parseDt(es)) : '---') + '</div>';
+    fp += '<div class="step"><b>Dias de mora:</b> ' + D + ' dia' + (D !== 1 ? 's' : '') + '</div>';
+  }
+  var dtp = dia > 0 ? Math.ceil(tope / dia) + ' dias' : '---';
+  var dsg = fp;
+  dsg += '<div class="step"><b>Tipo:</b> ' + tlab[_tipo] + ' &mdash; ' + getFLbl(_tipo, P) + '</div>';
+  dsg += '<div class="step"><b>Paso 1 - Penalidad diaria:</b> (0.10 x ' + fS(M) + ') / (' + F.toFixed(2) + ' x ' + P + ' dias) = <b>' + fS(dia) + '</b> / dia</div>';
+  dsg += '<div class="step"><b>Paso 2 - Penalidad bruta:</b> ' + fS(dia) + ' x ' + D + ' dias = ' + fS(raw) + '</div>';
+  dsg += '<div class="step"><b>Paso 3 - Aplicar tope 10%:</b> Tope = ' + fS(tope) + '. Penalidad aplicable = <b>' + fS(acum) + '</b> ' + (topR ? '(limitada al tope legal)' : '(dentro del limite)') + '</div>';
+  dsg += '<div class="step"><b>Dias para alcanzar el tope:</b> ' + dtp + '</div>';
+  document.getElementById('desg').innerHTML = dsg;
+
+  _uc = { tipo: tlab[_tipo], F: F, M: M, P: P, D: D, dia: dia, acum: acum, raw: raw, tope: tope, pct: pct, topR: topR, flbl: getFLbl(_tipo, P), fi: is ? fD(parseDt(is)) : '', fl: ls ? fD(parseDt(ls)) : '', fe: es ? fD(parseDt(es)) : '' };
+
+  if (typeof Chart !== 'undefined') {
+    var maxD = Math.min(Math.max(D + 15, dia > 0 ? Math.ceil(tope / dia) + 10 : 40, 40), 200);
+    var lbs = [], dp = [], dl = [];
+    for (var i = 0; i <= maxD; i++) {
+      lbs.push(i === 0 ? 'Inicio' : 'Dia ' + i);
+      dp.push(parseFloat(Math.min(dia * i, tope).toFixed(2)));
+      dl.push(parseFloat(tope.toFixed(2)));
+    }
+    var ctx = document.getElementById('ch').getContext('2d');
+    if (_chart) _chart.destroy();
+    _chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: lbs,
+        datasets: [
+          { label: 'Penalidad', data: dp, borderColor: '#8B2020', backgroundColor: 'rgba(139,32,32,.07)', fill: true, tension: 0, pointRadius: 0, borderWidth: 2 },
+          { label: 'Tope', data: dl, borderColor: '#9C9890', fill: false, tension: 0, pointRadius: 0, borderWidth: 1.5, borderDash: [5, 3] }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c) { return ' ' + c.dataset.label + ': ' + fS(c.parsed.y); } } } },
+        scales: {
+          x: { ticks: { maxTicksLimit: 9, color: '#9C9890', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,.05)' } },
+          y: { ticks: { color: '#9C9890', font: { size: 11 }, callback: function(v) { return v >= 1000000 ? 'S/ ' + (v / 1000000).toFixed(1) + 'M' : v >= 1000 ? 'S/ ' + (v / 1000).toFixed(0) + 'k' : 'S/ ' + v; } }, grid: { color: 'rgba(0,0,0,.05)' } }
+        }
+      }
+    });
+  }
+}
+
+function onArch(inp) {
+  var f = inp.files[0];
+  if (!f) { document.getElementById('archnm').textContent = 'Ningun archivo seleccionado'; return; }
+  document.getElementById('archnm').textContent = f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
+  document.getElementById('archprev').style.display = 'block';
+  document.getElementById('archtxt').textContent = 'Procesando archivo...';
+  _pdfTxt = '';
+  if (f.name.endsWith('.txt')) {
+    var rd = new FileReader();
+    rd.onload = function(e) {
+      _pdfTxt = e.target.result.substring(0, 8000);
+      document.getElementById('archtxt').textContent = _pdfTxt.substring(0, 400) + '...';
+      document.getElementById('archpags').textContent = 'Archivo de texto';
+    };
+    rd.readAsText(f);
+  } else if (f.name.endsWith('.pdf') && window['pdfjs-dist/build/pdf']) {
+    var fr = new FileReader();
+    fr.onload = function(e) {
+      var lib = window['pdfjs-dist/build/pdf'];
+      lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      lib.getDocument({ data: e.target.result }).promise.then(function(pdf) {
+        var n = pdf.numPages, txt = '', max = Math.min(n, 10), pg = 1;
+        function nextPg() {
+          if (pg > max) {
+            _pdfTxt = txt.length > 8000 ? txt.substring(0, 8000) + '...' : txt;
+            document.getElementById('archtxt').textContent = _pdfTxt.substring(0, 400) + '...';
+            document.getElementById('archpags').textContent = n + ' pagina' + (n > 1 ? 's' : '') + ' extraidas';
+            return;
+          }
+          pdf.getPage(pg).then(function(page) {
+            page.getTextContent().then(function(ct) {
+              txt += 'Pag ' + pg + ':\n' + ct.items.map(function(x) { return x.str; }).join(' ') + '\n\n';
+              pg++; nextPg();
+            });
+          });
+        }
+        nextPg();
+      });
+    };
+    fr.readAsArrayBuffer(f);
+  } else {
+    document.getElementById('archtxt').textContent = 'Vista previa no disponible para este tipo de archivo.';
+  }
+}
+
+function genInf() {
+  var btn = document.getElementById('bgen');
+  btn.innerHTML = '<span class="spin"></span> Generando con IA...';
+  btn.disabled = true;
+  document.getElementById('cinf').style.display = 'none';
+  var u = _uc || {};
+  var d = new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' });
+  var prompt = 'Eres un especialista en contratacion publica peruana del Estudio Juridico BLASON. Redacta un INFORME TECNICO-LEGAL profesional con esta estructura exacta:\n\n';
+  prompt += 'INFORME TECNICO-LEGAL N. [XXX]-2025-BLASON\n';
+  prompt += 'ASUNTO: Determinacion de Penalidad por Mora en la Ejecucion de la Prestacion\n';
+  prompt += 'FECHA: ' + d + '\n\n';
+  prompt += 'I. DATOS DEL CONTRATO\n';
+  prompt += 'Contratista: ' + (document.getElementById('ic').value || '[No especificado]') + '\n';
+  prompt += 'Entidad: ' + (document.getElementById('ie').value || '[No especificado]') + '\n';
+  prompt += 'Contrato: ' + (document.getElementById('in').value || '[No especificado]') + '\n';
+  prompt += 'Objeto: ' + (document.getElementById('io').value || '[No especificado]') + '\n';
+  prompt += 'Tipo de prestacion: ' + (u.tipo || '---') + '\n';
+  prompt += 'Monto contractual: ' + (u.M ? fS(u.M) : '---') + '\n';
+  prompt += 'Plazo de ejecucion: ' + (u.P || '---') + ' dias calendario\n';
+  if (u.fi) prompt += 'Fecha de inicio: ' + u.fi + '\n';
+  if (u.fl) prompt += 'Fecha limite: ' + u.fl + '\n';
+  if (u.fe) prompt += 'Fecha de entrega real: ' + u.fe + '\n';
+  prompt += '\nII. ANTECEDENTES Y HECHOS\n(Desarrolla la cronologia de hechos del caso)\n\n';
+  prompt += 'III. MARCO LEGAL APLICABLE\n(Cita y explica Ley 32069 Art. 161, DS 009-2025-EF Art. 120, jurisprudencia del Tribunal de Contrataciones del Estado)\n\n';
+  prompt += 'IV. ANALISIS Y CALCULO DE LA PENALIDAD\n';
+  prompt += 'Factor F aplicable: ' + (u.flbl || '---') + '\n';
+  prompt += 'Formula: Penalidad diaria = (0.10 x Monto) / (F x Plazo)\n';
+  prompt += 'Penalidad diaria: ' + (u.dia ? fS(u.dia) : '---') + '\n';
+  prompt += 'Dias de mora: ' + (u.D || 0) + '\n';
+  prompt += 'Penalidad acumulada: ' + (u.acum ? fS(u.acum) : '---') + '\n';
+  prompt += 'Tope maximo (10%): ' + (u.tope ? fS(u.tope) : '---') + '\n';
+  if (u.topR) prompt += 'NOTA: Se ha alcanzado el tope maximo del 10%.\n';
+  prompt += '\nV. CONCLUSIONES\n(3 a 5 conclusiones claras y precisas)\n\n';
+  prompt += 'VI. RECOMENDACIONES\n(Acciones a seguir: ampliacion de plazo, recurso de no aplicacion ante Entidad o OECE, etc.)\n\n';
+  prompt += 'VII. FIRMA\nElaborado por: Equipo Legal Especializado\nBlason Estudio Juridico\nCusco, Peru | consultas@blasonlegal.com | 978 616 040\n';
+  var ctx2 = document.getElementById('ict').value;
+  if (ctx2) prompt += '\nContexto adicional del caso:\n' + ctx2 + '\n';
+  if (_pdfTxt) prompt += '\nContenido del documento adjunto:\n' + _pdfTxt;
+
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GKEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+  }).then(function(res) {
+    return res.json();
+  }).then(function(data) {
+    var txt = '---';
+    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
+      txt = data.candidates[0].content.parts[0].text;
+    }
+    document.getElementById('itxt').textContent = txt;
+    document.getElementById('cinf').style.display = 'block';
+    _lastInf = txt;
+    btn.innerHTML = 'Generar informe tecnico con IA';
+    btn.disabled = false;
+  }).catch(function() {
+    document.getElementById('itxt').textContent = 'Error de conexion. Verifique su internet e intente nuevamente.';
+    document.getElementById('cinf').style.display = 'block';
+    btn.innerHTML = 'Generar informe tecnico con IA';
+    btn.disabled = false;
+  });
+}
+
+function dlPDF() {
+  if (!window.jspdf) { alert('Descarga no disponible. Copie el texto manualmente.'); return; }
+  var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  var lines = doc.splitTextToSize(_lastInf || 'Sin contenido', 170);
+  var y = 20;
+  for (var i = 0; i < lines.length; i++) {
+    if (y > 275) { doc.addPage(); y = 20; }
+    doc.text(lines[i], 20, y);
+    y += 6;
+  }
+  doc.save('Informe-Penalidad-Mora-Blason.pdf');
+}
+
+function enviar() {
+  var n = document.getElementById('cn').value;
+  var e = document.getElementById('ce').value;
+  var t = document.getElementById('ct').value;
+  var tp = document.getElementById('ctp').value;
+  var d = document.getElementById('cd').value;
+  var msg = document.getElementById('fmsg');
+  if (!n || !e || !t || !tp || !d) {
+    msg.style.display = 'block';
+    msg.innerHTML = '<div class="al al-w">Complete todos los campos obligatorios (*).</div>';
+    return;
+  }
+  var btn = document.getElementById('benv');
+  btn.textContent = 'Enviando...';
+  btn.disabled = true;
+  fetch('https://formspree.io/f/xdkoqpnr', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ _subject: 'Consulta: ' + tp + ' - ' + n, nombre: n, empresa: document.getElementById('cem').value, email: e, telefono: t, tipo: tp, descripcion: d })
+  }).then(function(res) {
+    msg.style.display = 'block';
+    if (res.ok) {
+      msg.innerHTML = '<div class="al al-o">Consulta enviada. Un especialista de Blason se pondra en contacto a la brevedad.</div>';
+      document.getElementById('cn').value = '';
+      document.getElementById('cem').value = '';
+      document.getElementById('ce').value = '';
+      document.getElementById('ct').value = '';
+      document.getElementById('ctp').value = '';
+      document.getElementById('cd').value = '';
+    } else {
+      msg.innerHTML = '<div class="al al-d">Error al enviar. Contactenos por WhatsApp: 978 616 040</div>';
+    }
+    btn.textContent = 'Enviar consulta al estudio';
+    btn.disabled = false;
+  }).catch(function() {
+    msg.style.display = 'block';
+    msg.innerHTML = '<div class="al al-d">Error de conexion. WhatsApp: 978 616 040</div>';
+    bbtn.textContent = 'Enviar consulta al estudio';
+    btn.disabled = false;
+  });
+}
+
+updF();
+calc();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="calc()"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</body>
+</html>
